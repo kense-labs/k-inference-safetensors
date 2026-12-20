@@ -1,7 +1,7 @@
 namespace inference_safetensors;
 
 import std;
-import .internal.core;
+import .internal.inference_safetensors_core;
 
 struct SafeTensorsView {
     ok:           bool = false,
@@ -26,7 +26,7 @@ fn load_weights(starts: const i64[:], ends: const i64[:], payload_bytes: i64) ->
     var prev_end: i64 = 0;
     var used:     i64 = 0;
     for i in 0..n {
-        if starts[i] < 0 || ends[i] <= starts[i] || !core::aligned_ok(starts[i], 4) || !core::aligned_ok(ends[i], 4) {
+        if starts[i] < 0 || ends[i] <= starts[i] || !inference_safetensors_core::aligned_ok(starts[i], 4) || !inference_safetensors_core::aligned_ok(ends[i], 4) {
             return SafeTensorsView { ok: false, rc: 2, .. };
         }
         if starts[i] < prev_end {
