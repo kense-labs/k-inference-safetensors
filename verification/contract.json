@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K SafeTensors 权重容器头校验与张量切片解析器，验证数据偏移不重叠、对齐且不超出载荷长度。",
+  "domain": "张量起止偏移、数据字节对齐与载荷总长度共 24 组状态。",
+  "mutant": [
+    "    if ends[i] > payload_bytes {",
+    "    if ends[i] >= payload_bytes {"
+  ]
+}
