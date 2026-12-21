@@ -10,7 +10,7 @@ struct SafeTensorsView {
     used_bytes:   i64  = 0,
 }
 
-fn safetensors_diagnostic(rc: i64) -> const u8[:] {
+inline fn safetensors_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid header or payload size"; }
     if rc == 2 { return "tensor offset unaligned or inverted"; }
@@ -18,7 +18,7 @@ fn safetensors_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Validates ordered tensor byte intervals [starts[i], ends[i]) with 4-byte float32 alignment
-fn load_weights(starts: const i64[:], ends: const i64[:], payload_bytes: i64) -> SafeTensorsView {
+inline fn load_weights(starts: const i64[:], ends: const i64[:], payload_bytes: i64) -> SafeTensorsView {
     let n = starts.len;
     if n < 1 || ends.len != n || payload_bytes < 4 {
         return SafeTensorsView { ok: false, rc: 1, .. };
